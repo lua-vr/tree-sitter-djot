@@ -3,7 +3,7 @@ const ELEMENT_PRECEDENCE = 100;
 module.exports = grammar({
   name: "djot",
 
-  extras: (_) => ["\r"],
+  extras: ($) => ["\r", $._nul],
 
   conflicts: ($) => [
     [$._block_element, $._block_attributes],
@@ -330,7 +330,9 @@ module.exports = grammar({
     language: (_) => /[^\n\t \{\}=]+/,
     code: ($) =>
       prec.left(repeat1(seq(optional($._block_quote_prefix), $._line))),
-    _line: ($) => seq(/[^\n]*/, $._newline),
+    // `[^\n]` never matches NUL (tree-sitter's lexer treats it as EOF),
+    // so a line may be split into several pieces around `_nul` extras.
+    _line: ($) => seq(repeat(/[^\n]+/), $._newline),
 
     thematic_break: ($) =>
       seq(
@@ -1111,6 +1113,11 @@ module.exports = grammar({
     // if we're scanning a span. This so the scanner knows if the current element should
     // be stored on the stack or not.
     $._in_fallback,
+
+    // A NUL byte that isn't the end of input. Tree-sitter's generated lexer
+    // treats lookahead 0 as EOF, so no regex can match it; it's handled
+    // externally and placed in `extras` so it may appear anywhere.
+    $._nul,
 
     // Never valid and is only used to signal an internal scanner error.
     $._error,

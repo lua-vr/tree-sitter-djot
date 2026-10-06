@@ -117,6 +117,8 @@ typedef enum {
 
   IN_FALLBACK,
 
+  NUL,
+
   ERROR,
 } TokenType;
 
@@ -3623,6 +3625,15 @@ bool tree_sitter_djot_external_scanner_scan(void *payload, TSLexer *lexer,
     return true;
   }
 
+  // Tree-sitter's generated lexer can't match a NUL byte (lookahead 0 is
+  // treated as EOF), so consume it here as an extra token.
+  if (valid_symbols[NUL] && lexer->lookahead == 0 && !lexer->eof(lexer)) {
+    advance(s, lexer);
+    lexer->mark_end(lexer);
+    lexer->result_symbol = NUL;
+    return true;
+  }
+
   if (is_newline && parse_newline(s, lexer, valid_symbols)) {
     return true;
   }
@@ -4103,6 +4114,8 @@ static char *token_type_s(TokenType t) {
 
   case IN_FALLBACK:
     return "IN_FALLBACK";
+  case NUL:
+    return "NUL";
 
   case ERROR:
     return "ERROR";

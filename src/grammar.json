@@ -1513,8 +1513,11 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "PATTERN",
-          "value": "[^\\n]*"
+          "type": "REPEAT",
+          "content": {
+            "type": "PATTERN",
+            "value": "[^\\n]+"
+          }
         },
         {
           "type": "SYMBOL",
@@ -4104,6 +4107,10 @@
     {
       "type": "STRING",
       "value": "\r"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_nul"
     }
   ],
   "conflicts": [
@@ -4525,6 +4532,10 @@
     {
       "type": "SYMBOL",
       "name": "_in_fallback"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_nul"
     },
     {
       "type": "SYMBOL",
