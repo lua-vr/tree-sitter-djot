@@ -5934,6 +5934,71 @@ With *_emphasis_ strong* here
       (strong_end))))
 
 ===============================================================================
+Strong and emphasis starting with verbatim
+===============================================================================
+*`a`* _`b`_ *`c` d*
+
+-------------------------------------------------------------------------------
+
+(document
+  (paragraph
+    (strong
+      (strong_begin)
+      (content
+        (verbatim
+          (verbatim_marker_begin)
+          (content)
+          (verbatim_marker_end)))
+      (strong_end))
+    (emphasis
+      (emphasis_begin)
+      (content
+        (verbatim
+          (verbatim_marker_begin)
+          (content)
+          (verbatim_marker_end)))
+      (emphasis_end))
+    (strong
+      (strong_begin)
+      (content
+        (verbatim
+          (verbatim_marker_begin)
+          (content)
+          (verbatim_marker_end)))
+      (strong_end))))
+
+===============================================================================
+List: verbatim with marker doesn't close strong
+===============================================================================
+- *`a`*: `b*`
+- *b
+
+-------------------------------------------------------------------------------
+
+(document
+  (list
+    (list_item
+      (list_marker_dash)
+      (list_item_content
+        (paragraph
+          (strong
+            (strong_begin)
+            (content
+              (verbatim
+                (verbatim_marker_begin)
+                (content)
+                (verbatim_marker_end)))
+            (strong_end))
+          (verbatim
+            (verbatim_marker_begin)
+            (content)
+            (verbatim_marker_end)))))
+    (list_item
+      (list_marker_dash)
+      (list_item_content
+        (paragraph)))))
+
+===============================================================================
 Emphasis and strong two chars
 ===============================================================================
 *bc a*

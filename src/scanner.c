@@ -3334,6 +3334,23 @@ static bool scan_for_same_line_close(Scanner *s, TSLexer *lexer, char c) {
     if (ch == c) {
       return true;
     }
+    // Markers inside verbatim can't close; an unclosed verbatim runs to the
+    // end of the paragraph, so no close on this line either.
+    if (ch == '`') {
+      uint8_t ticks = consume_chars(s, lexer, '`');
+      for (;;) {
+        if (lexer->eof(lexer) || lexer->lookahead == '\n') {
+          return false;
+        }
+        if (lexer->lookahead == '`' && consume_chars(s, lexer, '`') == ticks) {
+          break;
+        }
+        if (lexer->lookahead != '`') {
+          advance(s, lexer);
+        }
+      }
+      continue;
+    }
     if (ch == '\\') {
       advance(s, lexer);
       if (lexer->eof(lexer)) {
@@ -3648,6 +3665,13 @@ bool tree_sitter_djot_external_scanner_scan(void *payload, TSLexer *lexer,
     return true;
   }
 
+  // `*`a`*`: the bare `*` fallback makes VERBATIM_BEGIN valid here too, so
+  // emit the check first or the strong/emphasis branch is never tried.
+  if (valid_symbols[NON_WHITESPACE_CHECK] &&
+      lexer->lookahead == '`' &&
+      check_non_whitespace(s, lexer)) {
+    return true;
+  }
   // Needs to be done before indented content spacer and list item continuation
   if (lexer->lookahead == '`' && parse_backtick(s, lexer, valid_symbols)) {
     return true;
