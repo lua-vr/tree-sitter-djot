@@ -15,8 +15,8 @@ module.exports = grammar({
     [$.insert_begin, $._symbol_fallback],
     [$.delete_begin, $._symbol_fallback],
     [$.footnote_marker_begin, $._symbol_fallback],
-    [$.block_math, $._symbol_fallback],
     [$.inline_math, $._symbol_fallback],
+    [$.block_math, $.inline_math, $._symbol_fallback],
     [$.link_text, $._symbol_fallback],
     [$._curly_bracket_span_begin, $._curly_bracket_span_fallback],
   ],
@@ -369,14 +369,19 @@ module.exports = grammar({
         ),
       ),
 
+    // Dynamic precedence: a `$$` line is also a valid paragraph (literal
+    // `$$` followed by verbatim), so prefer block math when both parse.
     block_math: ($) =>
-      seq(
-        optional($._block_attributes),
-        field("math_marker", alias("$$", $.math_marker)),
-        field("begin_marker", alias($._verbatim_begin, $.math_marker_begin)),
-        field("content", alias($._verbatim_content, $.content)),
-        field("end_marker", alias($._verbatim_end, $.math_marker_end)),
-        $._newline,
+      prec.dynamic(
+        1,
+        seq(
+          optional($._block_attributes),
+          field("math_marker", alias("$$", $.math_marker)),
+          field("begin_marker", alias($._verbatim_begin, $.math_marker_begin)),
+          field("content", alias($._verbatim_content, $.content)),
+          field("end_marker", alias($._verbatim_end, $.math_marker_end)),
+          $._newline,
+        ),
       ),
 
     link_reference_definition: ($) =>
@@ -813,7 +818,7 @@ module.exports = grammar({
       seq(token.immediate("{="), field("language", $.language), "}"),
     inline_math: ($) =>
       seq(
-        field("math_marker", alias("$", $.math_marker)),
+        field("math_marker", alias(choice("$$", "$"), $.math_marker)),
         field("begin_marker", alias($._verbatim_begin, $.math_marker_begin)),
         field("content", alias($._verbatim_content, $.content)),
         field("end_marker", alias($._verbatim_end, $.math_marker_end)),

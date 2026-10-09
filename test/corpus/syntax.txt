@@ -1444,14 +1444,14 @@ $$`x`
 -------------------------------------------------------------------------------
 
 (document
-  (paragraph
+  (math
     (block_attribute
       (args
         (class)))
-    (verbatim
-      (verbatim_marker_begin)
-      (content)
-      (verbatim_marker_end)))
+    (math_marker)
+    (math_marker_begin)
+    (content)
+    (math_marker_end))
   (raw_block
     (block_attribute
       (args
@@ -7582,6 +7582,29 @@ $$`1 + 2`
     (math_marker_begin)
     (content)
     (math_marker_end)))
+
+===============================================================================
+Math: Display inline
+===============================================================================
+Text $$`x^2` more.
+
+$$`y` and text
+
+-------------------------------------------------------------------------------
+
+(document
+  (paragraph
+    (math
+      (math_marker)
+      (math_marker_begin)
+      (content)
+      (math_marker_end)))
+  (paragraph
+    (math
+      (math_marker)
+      (math_marker_begin)
+      (content)
+      (math_marker_end))))
 
 ===============================================================================
 Math: Close

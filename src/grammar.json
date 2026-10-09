@@ -1692,77 +1692,81 @@
       }
     },
     "block_math": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_block_attributes"
-            },
-            {
-              "type": "BLANK"
+      "type": "PREC_DYNAMIC",
+      "value": 1,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_block_attributes"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "FIELD",
+            "name": "math_marker",
+            "content": {
+              "type": "ALIAS",
+              "content": {
+                "type": "STRING",
+                "value": "$$"
+              },
+              "named": true,
+              "value": "math_marker"
             }
-          ]
-        },
-        {
-          "type": "FIELD",
-          "name": "math_marker",
-          "content": {
-            "type": "ALIAS",
+          },
+          {
+            "type": "FIELD",
+            "name": "begin_marker",
             "content": {
-              "type": "STRING",
-              "value": "$$"
-            },
-            "named": true,
-            "value": "math_marker"
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "begin_marker",
-          "content": {
-            "type": "ALIAS",
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_verbatim_begin"
+              },
+              "named": true,
+              "value": "math_marker_begin"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "content",
             "content": {
-              "type": "SYMBOL",
-              "name": "_verbatim_begin"
-            },
-            "named": true,
-            "value": "math_marker_begin"
-          }
-        },
-        {
-          "type": "FIELD",
-          "name": "content",
-          "content": {
-            "type": "ALIAS",
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_verbatim_content"
+              },
+              "named": true,
+              "value": "content"
+            }
+          },
+          {
+            "type": "FIELD",
+            "name": "end_marker",
             "content": {
-              "type": "SYMBOL",
-              "name": "_verbatim_content"
-            },
-            "named": true,
-            "value": "content"
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_verbatim_end"
+              },
+              "named": true,
+              "value": "math_marker_end"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_newline"
           }
-        },
-        {
-          "type": "FIELD",
-          "name": "end_marker",
-          "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_verbatim_end"
-            },
-            "named": true,
-            "value": "math_marker_end"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_newline"
-        }
-      ]
+        ]
+      }
     },
     "link_reference_definition": {
       "type": "SEQ",
@@ -3562,8 +3566,17 @@
           "content": {
             "type": "ALIAS",
             "content": {
-              "type": "STRING",
-              "value": "$"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "$$"
+                },
+                {
+                  "type": "STRING",
+                  "value": "$"
+                }
+              ]
             },
             "named": true,
             "value": "math_marker"
@@ -4151,10 +4164,11 @@
       "_symbol_fallback"
     ],
     [
-      "block_math",
+      "inline_math",
       "_symbol_fallback"
     ],
     [
+      "block_math",
       "inline_math",
       "_symbol_fallback"
     ],
