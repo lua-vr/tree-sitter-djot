@@ -7165,6 +7165,43 @@ text{ .class }
         (class)))))
 
 ===============================================================================
+Inline attribute: invalid after whitespace is text
+===============================================================================
+a {name} b { c {.d}
+
+-------------------------------------------------------------------------------
+
+(document
+  (paragraph
+    (inline_attribute
+      (args
+        (class)))))
+
+===============================================================================
+Inline attribute: invalid inside div doesn't swallow the closing fence
+===============================================================================
+::: x
+a {name}`b` c
+:::
+
+d
+
+-------------------------------------------------------------------------------
+
+(document
+  (div
+    (div_marker_begin)
+    (class_name)
+    (content
+      (paragraph
+        (verbatim
+          (verbatim_marker_begin)
+          (content)
+          (verbatim_marker_end))))
+    (div_marker_end))
+  (paragraph))
+
+===============================================================================
 Inline attribute: with newlines
 ===============================================================================
 text{.one

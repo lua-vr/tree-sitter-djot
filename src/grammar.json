@@ -3222,16 +3222,25 @@
           "name": "_whitespace1"
         },
         {
-          "type": "PREC_DYNAMIC",
-          "value": 200,
-          "content": {
-            "type": "FIELD",
-            "name": "attribute",
-            "content": {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "PREC_DYNAMIC",
+              "value": 200,
+              "content": {
+                "type": "FIELD",
+                "name": "attribute",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "inline_attribute"
+                }
+              }
+            },
+            {
               "type": "SYMBOL",
-              "name": "inline_attribute"
+              "name": "_curly_bracket_span_fallback"
             }
-          }
+          ]
         }
       ]
     },

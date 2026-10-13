@@ -732,9 +732,13 @@ module.exports = grammar({
     _standalone_inline_attribute: ($) =>
       seq(
         $._whitespace1,
-        prec.dynamic(
-          2 * ELEMENT_PRECEDENCE,
-          field("attribute", $.inline_attribute),
+        // Fall back to text if it isn't a valid attribute (`a {b} c`).
+        choice(
+          prec.dynamic(
+            2 * ELEMENT_PRECEDENCE,
+            field("attribute", $.inline_attribute),
+          ),
+          $._curly_bracket_span_fallback,
         ),
       ),
 
