@@ -2030,7 +2030,7 @@
         },
         {
           "type": "PATTERN",
-          "value": "\\w+"
+          "value": "[A-Za-z0-9_:-]+"
         }
       ]
     },

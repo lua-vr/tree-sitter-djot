@@ -2438,9 +2438,16 @@ static bool scan_value(Scanner *s, TSLexer *lexer) {
     // Last "
     advance(s, lexer);
     return true;
-  } else {
-    return scan_identifier(s, lexer);
   }
+  // Unquoted: ASCII alphanumerics, `_`, `:` or `-`.
+  bool any_scanned = false;
+  while (!lexer->eof(lexer) &&
+         (is_ascii_alnum(lexer->lookahead) || lexer->lookahead == '-' ||
+          lexer->lookahead == '_' || lexer->lookahead == ':')) {
+    any_scanned = true;
+    advance(s, lexer);
+  }
+  return any_scanned;
 }
 
 // Scan the body of an attribute after the `{`, stopping at the closing `}`.

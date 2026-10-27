@@ -440,7 +440,7 @@ module.exports = grammar({
     identifier: (_) => token(seq("#", token.immediate(/[^\s\}]+/))),
     key_value: ($) => seq(field("key", $.key), "=", field("value", $.value)),
     key: ($) => $._id,
-    value: (_) => choice(/"([^"\\\r\n]|\\[^\r\n])*"/, /\w+/),
+    value: (_) => choice(/"([^"\\\r\n]|\\[^\r\n])*"/, /[A-Za-z0-9_:-]+/),
 
     // Paragraphs are a bit special parsing wise as it's the "fallback"
     // block, where everything that doesn't fit will go.
